@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Pets - ITMC311</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .pet-list {
+      margin-top: 20px;
+    }
+    .pet-item {
+      background: #f9f9f9;
+      border-radius: 6px;
+      padding: 12px 18px;
+      margin-bottom: 12px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+    .pet-success {
+      color: green;
+      font-weight: bold;
+      margin-top: 18px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>All Pets</h1>
+    <form id="allPetsForm">
+      <div class="form-group">
+        <label for="userId">User ID (required):</label>
+        <input type="text" id="userId" name="userId" required>
+      </div>
+      <button type="submit">Fetch All Pets</button>
+    </form>
+    <div id="allPetsResult" class="pet-list"></div>
+  </div>
+  <script src="all-pets.js"></script>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var allPetsForm = document.getElementById('allPetsForm');
+      if(allPetsForm) {
+        allPetsForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+          var resultMsg = document.getElementById('petsResult');
+          setTimeout(function() {
+            window.location.href = 'pets-count.html';
+          }, 5000);
+        });
+      }
+    });
+  </script>
+</body>
+</html>
