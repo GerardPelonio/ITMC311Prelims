@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patch Role - ITMC311</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .role-success {
+      color: green;
+      font-weight: bold;
+      margin-top: 18px;
+      text-align: center;
+    }
+    .role-json {
+      background: #f9f9f9;
+      border-radius: 6px;
+      padding: 12px 18px;
+      margin-top: 12px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+      font-family: monospace;
+      font-size: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Patch User Role</h1>
+    <form id="patchRoleForm">
+      <div class="form-group">
+        <label for="userId">User ID (Primary Key):</label>
+        <input type="text" id="userId" name="userId" required>
+      </div>
+      <button type="submit">Set Role to Admin</button>
+    </form>
+    <div id="roleResult"></div>
+  </div>
+  <script src="patch-role.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var patchRoleForm = document.getElementById('patchRoleForm');
+      if(patchRoleForm) {
+        patchRoleForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+          var resultMsg = document.getElementById('roleResult');
+          setTimeout(function() {
+              window.location.href = 'all-pets.html';
+          }, 5000);
+        });
+      }
+    });
+  </script>
+</body>
+</html>
