@@ -27,7 +27,6 @@ document.addEventListener('DOMContentLoaded', function () {
       });
       const data = await response.json();
       if (response.ok && data.code && data.id) {
-  // Optional: save for later steps
   localStorage.setItem('itmc_code', data.code);
   localStorage.setItem('itmc_id', data.id);
       } else if (data.message) {

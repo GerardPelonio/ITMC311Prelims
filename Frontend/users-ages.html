@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Users Ages - ITMC311</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .ages-success {
+      color: green;
+      font-weight: bold;
+      margin-top: 18px;
+      text-align: center;
+    }
+    .ages-json {
+      background: #f9f9f9;
+      border-radius: 6px;
+      padding: 12px 18px;
+      margin-top: 12px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+      font-family: monospace;
+      font-size: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Users Ages</h1>
+    <button id="fetchAges">Get Oldest & Youngest</button>
+    <div id="agesResult"></div>
+  </div>
+  <script src="users-ages.js"></script>
+  <script>
+    // Redirect to users-count.html after showing the result
+    document.addEventListener('DOMContentLoaded', function () {
+      const btn = document.getElementById('fetchAges');
+      const resultDiv = document.getElementById('agesResult');
+      btn.addEventListener('click', function () {
+        setTimeout(() => {
+          window.location.href = 'users-count.html';
+        }, 4000); // 4 seconds delay
+      });
+    });
+  </script>
+</body>
+</html>

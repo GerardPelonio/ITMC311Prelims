@@ -7,7 +7,6 @@ document.addEventListener('DOMContentLoaded', function () {
     const ownerId = document.getElementById('ownerId').value.trim();
     const petName = document.getElementById('petName').value.trim();
     const petType = document.getElementById('petType').value.trim();
-    // Get extra fields from localStorage or set as empty string
     const username = localStorage.getItem('itmc_username') || '';
     const password = localStorage.getItem('itmc_password') || '';
     const age = localStorage.getItem('itmc_age') || '';

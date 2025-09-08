@@ -29,11 +29,6 @@ document.addEventListener('DOMContentLoaded', function () {
       } else {
         result.textContent = data.message || 'Failed to fetch all pets.';
         result.style.color = 'red';
-        setTimeout(function() {
-          if(result.textContent && (result.textContent.includes('not authorized') || result.textContent.startsWith('ITMC{8. Uh oh}'))) {
-            window.location.href = 'retrieve-user.html';
-          }
-        }, 5000);
       }
     } catch (err) {
       result.textContent = 'Network or server error.';

@@ -30,5 +30,20 @@
     <div id="countResult"></div>
   </div>
   <script src="pets-count.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var countResult = document.getElementById('countResult');
+      var redirectTimer = null;
+      setInterval(function() {
+        if(countResult && countResult.textContent && countResult.textContent.startsWith('ITMC{11. pet_count:')) {
+          if (!redirectTimer) {
+            redirectTimer = setTimeout(function() {
+              window.location.href = 'delete-pet.html';
+            }, 5000);
+          }
+        }
+      }, 500);
+    });
+  </script>
 </body>
 </html>

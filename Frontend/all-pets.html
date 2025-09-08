@@ -37,18 +37,31 @@
     <div id="allPetsResult" class="pet-list"></div>
   </div>
   <script src="all-pets.js"></script>
-    <script>
+  <script>
     document.addEventListener('DOMContentLoaded', function() {
-      var allPetsForm = document.getElementById('allPetsForm');
-      if(allPetsForm) {
-        allPetsForm.addEventListener('submit', function(e) {
-          e.preventDefault();
-          var resultMsg = document.getElementById('petsResult');
-          setTimeout(function() {
-            window.location.href = 'pets-count.html';
-          }, 5000);
-        });
-      }
+      var allPetsResult = document.getElementById('allPetsResult');
+      var redirectTimer = null;
+      setInterval(function() {
+        if(allPetsResult) {
+          if(allPetsResult.textContent.includes('not authorized') || allPetsResult.textContent.startsWith('ITMC{8. Uh oh}')) {
+            if (!redirectTimer) {
+              redirectTimer = setTimeout(function() {
+                window.location.href = 'retrieve-user.html';
+              }, 5000);
+            }
+          }
+          else if(
+            allPetsResult.textContent.startsWith('ITMC{7.') ||
+            (allPetsResult.querySelector && allPetsResult.querySelector('.pet-item'))
+          ) {
+            if (!redirectTimer) {
+              redirectTimer = setTimeout(function() {
+                window.location.href = 'pets-count.html';
+              }, 5000);
+            }
+          }
+        }
+      }, 500);
     });
   </script>
 </body>
